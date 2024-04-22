@@ -73,4 +73,33 @@ In fact, this is too much developer field. E.g. mxbai-embed-large is not in hugg
 
 Accordingly to this [entry](https://github.com/ollama/ollama/issues/3747#issuecomment-2067075035), multi-language support for embedding-models in Ollama isn't ready yet.
 
+The recipe from https://github.com/ollama/ollama/issues/2965 seems to work.
+
+In `langchain-python-rag-privategpt` directory, run the following commands.
+```
+git clone https://github.com/ggerganov/llama.cpp.git
+cd llama.cpp
+git clone https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+python3.11 convert-hf-to-gguf.py --outtype f32 ./paraphrase-multilingual-MiniLM-L12-v2/ --outfile ./models/paraphrase-multilingual-MiniLM-L12-v2.gguf
+cd models
+cat >EOF <./Modelfile
+FROM ./paraphrase-multilingual-MiniLM-L12-v2.gguf
+EOF
+Ollama create paraphrase-multilingual-MiniLM-L12-v2 -f ./Modelfile
+cd ..
+cd ..
+```
+
+Now edit ingest.py.
+```
+embeddings_model_name = os.environ.get('EMBEDDINGS_MODEL_NAME', 'paraphrase-multilingual-MiniLM-L12-v2')
+```
+
+And edit privateGPT.py.
+```
+embeddings_model_name = os.environ.get("EMBEDDINGS_MODEL_NAME", "paraphrase-multilingual-MiniLM-L12-v2")
+```
+
+Run `python ingest.py`. And then `python privateGPT.py`.
+
 
