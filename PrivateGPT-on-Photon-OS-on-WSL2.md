@@ -66,3 +66,11 @@ Here a few question prompt impressions.
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/5f0c90cc-a999-4ada-844c-794eed77b38d)
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/4cd1b4dc-40c7-408f-a30e-13283e6d647c)
 
+## Multi language support
+Actually, `ingest.py` and `privateGPT.py` use `all-MiniLM-L6-v2` as embeddings_model.
+Accordingly to https://ollama.com/blog/embedding-models, there are three embeddings_models supported: mxbai-embed-large, nomic-embed-text and all-minilm.
+In fact, this is too much developer field. E.g. mxbai-embed-large is not in huggingface' api path `sentence-transformer? , but expected by ingest.py.
+
+Accordingly to this [entry](https://github.com/ollama/ollama/issues/3747#issuecomment-2067075035), multi-language support for embedding-models in Ollama isn't ready yet.
+
+
