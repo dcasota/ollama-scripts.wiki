@@ -82,7 +82,7 @@ cd llama.cpp
 git clone https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 python3.11 convert-hf-to-gguf.py --outtype f32 ./paraphrase-multilingual-MiniLM-L12-v2/ --outfile ./models/paraphrase-multilingual-MiniLM-L12-v2.gguf
 cd models
-cat >EOF <./Modelfile
+cat <EOF >./Modelfile
 FROM ./paraphrase-multilingual-MiniLM-L12-v2.gguf
 EOF
 Ollama create paraphrase-multilingual-MiniLM-L12-v2 -f ./Modelfile
