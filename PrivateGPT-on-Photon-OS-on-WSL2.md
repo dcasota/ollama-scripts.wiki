@@ -49,18 +49,25 @@ That's all. Now start `python privateGPT.py`.
 ## Python ingest.py 
 In 0.1.32, there is an Ollama limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
 
-As test, I've copied all 650++ pdf documents from www.ensi.ch into source_documents. In short:
+As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
 - On Windows: List all documents with `dir *.pdf /s /b >"%public%\allpdf.txt"`
-- On WSL2: `cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt`
 - On WSL2:
-   ```
-   #!/bin/bash
-   while IFS= read -r line; do
-       echo "$line"
-       cp "$line" ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
-   done < /mnt/c/users/public/allpdfs.txt
-   ```
+  ```
+  cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt
+  sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
+  sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
+  mkdir -p ~/ollama/examples/langchain-python-rag-privategpt/source_documents
+  cat <EOF >~/ollama/examples/langchain-python-rag-privategpt/import.sh
+  #!/bin/bash
+  while IFS= read -r line; do
+      echo "$line"
+      cp "$line" ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  done < /mnt/c/users/public/allpdfs.txt
+  EOF
+  cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  ../import.sh
+  ```
 
 Here a few question prompt impressions.
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/5f0c90cc-a999-4ada-844c-794eed77b38d)
