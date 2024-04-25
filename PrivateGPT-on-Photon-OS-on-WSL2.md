@@ -129,3 +129,13 @@ embeddings_model_name = os.environ.get("EMBEDDINGS_MODEL_NAME", "paraphrase-mult
 Run `python ingest.py`. And then `python privateGPT.py`.
 
 
+Remark: To avoid a few deprecation messages, run `pip3 install langchain_community` and modify `privatGPT.py` with
+```
+#!/usr/bin/env python3
+from langchain.chains import RetrievalQA                                                                                                                             from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
+from langchain_community.vectorstores import Chroma
+from langchain_community.llms import Ollama
+```
+
+
