@@ -1,7 +1,7 @@
 Provisioning an Offline-PrivateGPT as RAG-powered application has become easy in nowadays. The following recipe uses langchain-rag from Ollama, see https://github.com/ollama/ollama/tree/main/examples/langchain-python-rag-privategpt.
 
 
-First, install Photon OS on WSL2: https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2
+First, install Photon OS on WSL2, see https://github.com/dcasota/photonos-scripts/wiki/Photon-OS-on-WSL2 .
 
 Login to Photon OS on WSL2.
 ```
@@ -49,6 +49,16 @@ That's all. Now start `python privateGPT.py`.
 ## Python ingest.py 
 In 0.1.32, there is an Ollama limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
 
+```
+pip3 uninstall langsmith
+pip3 uninstall langchain-core
+pip3 uninstall langchain
+
+pip3 install langsmith
+pip3 install langchain-core
+pip3 install langchain
+```
+
 As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
 - On Windows: List all documents with `dir *.pdf /s /b >"%public%\allpdf.txt"`
@@ -67,7 +77,16 @@ As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_docum
   EOF
   cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
   ../import.sh
+  cd ..
   ```
+
+  Rerun ingest.py.
+  ```
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python ingest.py
+  ```
+  And start again `python privateGPT.py`.
 
 Here a few question prompt impressions.
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/5f0c90cc-a999-4ada-844c-794eed77b38d)
