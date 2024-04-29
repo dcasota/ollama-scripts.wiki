@@ -31,13 +31,29 @@ ollama serve &
 ollama pull llama2-uncensored
 ```
 
+In Ollama version 0.1.32, there is a limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
+
+```
+cd $HOME
+sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
+pip3 uninstall langsmith -y
+pip3 uninstall langchain-core -y
+pip3 uninstall langchain -y
+pip3 install langchain-community -y
+
+pip3 install langchain-community
+pip3 install langsmith
+pip3 install langchain-core
+pip3 install langchain
+```
+
 Create the `source_documents` directory, store all your PDF documents in it and run `ingest.py`.
 ```
 cd $HOME
 mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
 cd ollama/examples/langchain-python-rag-privategpt/source_documents
 
-# download all PDF documents
+# download and store PDF documents. example
 curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2021/10/ENSI-G23_D_Ausgabe_2021-10.pdf -o ENSI-G23_D_Ausgabe_2021-10.pdf
 
 cd ..
@@ -50,23 +66,8 @@ That's all. Now start `python privateGPT.py`.
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/7e5e65df-14da-4b44-8b28-3b8923fbf616)
 
 
-## Python ingest.py 
-In 0.1.32, there is an Ollama limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
 
-```
-cd $HOME
-sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
-pip3 uninstall langsmith -y
-pip3 uninstall langchain-core -y
-pip3 uninstall langchain -y
-
-pip3 install langchain-community
-pip3 install langsmith
-pip3 install langchain-core
-pip3 install langchain
-```
-
-As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
+As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
 - On Windows: List all documents with `dir *.pdf /s /b >"%public%\allpdf.txt"`
 - On WSL2:
