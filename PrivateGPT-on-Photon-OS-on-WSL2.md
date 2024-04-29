@@ -69,7 +69,6 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
 
   cd $HOME
-  mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
   
   cat <EOF > ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
