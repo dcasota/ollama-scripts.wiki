@@ -54,10 +54,13 @@ That's all. Now start `python privateGPT.py`.
 In 0.1.32, there is an Ollama limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
 
 ```
+cd $HOME
+sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
 pip3 uninstall langsmith -y
 pip3 uninstall langchain-core -y
 pip3 uninstall langchain -y
 
+pip3 install langchain-community
 pip3 install langsmith
 pip3 install langchain-core
 pip3 install langchain
