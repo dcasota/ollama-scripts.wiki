@@ -29,13 +29,28 @@ pip install --upgrade pip
 # In Ollama version 0.1.32, there is a limitation due to an older subcomponent version.
 # This has been reported back in https://github.com/ollama/ollama/issues/2572.
 # With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
-sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
-pip3 install pyproject.toml
-pip3 install chroma-hnswlib
-pip3 install pybind
+# sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
+# pip3 install pyproject.toml
+# pip3 install chroma-hnswlib
+# pip3 install pybind
 # pip3 uninstall langchain-community -y
 # pip3 uninstall -r requirements.txt -y
-pip3 install -r requirements.txt
+# pip3 install -r requirements.txt
+pip3 install tqdm
+pip3 install langsmith
+pip3 install huggingface-hub
+pip3 install langchain
+pip3 install gpt4all
+pip3 install chromadb
+pip3 install llama-cpp-python
+pip3 install urllib3
+pip3 install PyMuPDF
+pip3 install unstructured
+pip3 install extract-msg
+pip3 install tabulate
+pip3 install pandoc
+pip3 install pypandoc
+pip3 install sentence_transformers
 
 # Pull llama2-uncensored
 ollama pull llama2-uncensored
