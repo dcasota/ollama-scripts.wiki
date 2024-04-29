@@ -25,6 +25,8 @@ pip3 install chroma-hnswlib
 pip3 install pybind
 pip install -r requirements.txt
 
+curl https://ollama.ai/install.sh | sh
+ollama serve &
 ollama pull llama2-uncensored
 ```
 
