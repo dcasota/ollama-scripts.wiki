@@ -16,7 +16,7 @@ Configure langchain-python-rag-privategpt.
 cd $HOME
 sudo tdnf install python3-devel git
 git clone https://github.com/ollama/ollama.git
-cd ~/ollama/examples/langchain-python-rag-privategpt
+cd ollama/examples/langchain-python-rag-privategpt
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
@@ -33,8 +33,9 @@ ollama pull llama2-uncensored
 
 Create the `source_documents` directory, store all your PDF documents in it and run `ingest.py`.
 ```
-mkdir -p ~/ollama/examples/langchain-python-rag-privategpt/source_documents
-cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents
+cd $HOME
+mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
+cd ollama/examples/langchain-python-rag-privategpt/source_documents
 
 # download all PDF documents
 curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2021/10/ENSI-G23_D_Ausgabe_2021-10.pdf -o ENSI-G23_D_Ausgabe_2021-10.pdf
