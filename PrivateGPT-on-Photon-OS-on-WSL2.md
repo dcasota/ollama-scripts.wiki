@@ -13,42 +13,34 @@ wsl -d $distroname -u $ROOTLESS_USER -e /bin/bash
 
 Configure langchain-python-rag-privategpt.
 ```
+# Install Ollama
 cd $HOME
+curl https://ollama.ai/install.sh | sh
+ollama serve &
+
+# Get the Ollama source examples
 sudo tdnf install python3-devel git
 git clone https://github.com/ollama/ollama.git
 cd ollama/examples/langchain-python-rag-privategpt
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
+
+# In Ollama version 0.1.32, there is a limitation due to an older subcomponent version.
+# This has been reported back in https://github.com/ollama/ollama/issues/2572.
+# With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
+sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
 pip3 install pyproject.toml
 pip3 install chroma-hnswlib
 pip3 install pybind
-pip install -r requirements.txt
+# pip3 uninstall langchain-community -y
+# pip3 uninstall -r requirements.txt -y
+pip3 install -r requirements.txt
 
-cd $HOME
-curl https://ollama.ai/install.sh | sh
-ollama serve &
+# Pull llama2-uncensored
 ollama pull llama2-uncensored
-```
 
-In Ollama version 0.1.32, there is a limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
-
-```
-cd $HOME
-sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ollama/examples/langchain-python-rag-privategpt/pyproject.toml
-pip3 uninstall langsmith -y
-pip3 uninstall langchain-core -y
-pip3 uninstall langchain -y
-pip3 install langchain-community -y
-
-pip3 install langchain-community
-pip3 install langsmith
-pip3 install langchain-core
-pip3 install langchain
-```
-
-Create the `source_documents` directory, store all your PDF documents in it and run `ingest.py`.
-```
+# Create the `source_documents` directory, store all your PDF documents in it 
 cd $HOME
 mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
 cd ollama/examples/langchain-python-rag-privategpt/source_documents
@@ -56,8 +48,8 @@ cd ollama/examples/langchain-python-rag-privategpt/source_documents
 # download and store PDF documents. example
 curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2021/10/ENSI-G23_D_Ausgabe_2021-10.pdf -o ENSI-G23_D_Ausgabe_2021-10.pdf
 
-cd ..
-python ingest.py
+# Run Ingest.py
+python ../ingest.py
 ```
 
 That's all. Now start `python privateGPT.py`.
