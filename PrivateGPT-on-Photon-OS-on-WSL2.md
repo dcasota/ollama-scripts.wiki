@@ -25,6 +25,7 @@ pip3 install chroma-hnswlib
 pip3 install pybind
 pip install -r requirements.txt
 
+cd $HOME
 curl https://ollama.ai/install.sh | sh
 ollama serve &
 ollama pull llama2-uncensored
@@ -32,8 +33,8 @@ ollama pull llama2-uncensored
 
 Create the `source_documents` directory, store all your PDF documents in it and run `ingest.py`.
 ```
-mkdir source_documents
-cd source_documents
+mkdir -p ~/ollama/examples/langchain-python-rag-privategpt/source_documents
+cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents
 
 # download all PDF documents
 curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2021/10/ENSI-G23_D_Ausgabe_2021-10.pdf -o ENSI-G23_D_Ausgabe_2021-10.pdf
