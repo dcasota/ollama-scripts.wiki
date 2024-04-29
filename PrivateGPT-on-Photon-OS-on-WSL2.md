@@ -87,14 +87,12 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
       cp "$line" ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
   EOF
+
   cd ollama/examples/langchain-python-rag-privategpt/source_documents/
   chmod a+x ../import.sh
-  ../import.sh
   cd ..
-  ```
+  ./import.sh
 
-  Rerun ingest.py.
-  ```
   python3 -m venv .venv
   source .venv/bin/activate
   python ingest.py
