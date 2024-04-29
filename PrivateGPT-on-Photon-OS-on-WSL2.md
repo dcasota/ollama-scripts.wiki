@@ -54,9 +54,9 @@ That's all. Now start `python privateGPT.py`.
 In 0.1.32, there is an Ollama limitation due to an older subcomponent version. This has been reported back in https://github.com/ollama/ollama/issues/2572. With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
 
 ```
-pip3 uninstall langsmith
-pip3 uninstall langchain-core
-pip3 uninstall langchain
+pip3 uninstall langsmith -y
+pip3 uninstall langchain-core -y
+pip3 uninstall langchain -y
 
 pip3 install langsmith
 pip3 install langchain-core
@@ -71,15 +71,19 @@ As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_docum
   cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
-  mkdir -p ~/ollama/examples/langchain-python-rag-privategpt/source_documents
-  cat <EOF >~/ollama/examples/langchain-python-rag-privategpt/import.sh
+
+  cd $HOME
+  mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
+  
+  cat <EOF > ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
+  cd $HOME
   while IFS= read -r line; do
       echo "$line"
       cp "$line" ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
   EOF
-  cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  cd ollama/examples/langchain-python-rag-privategpt/source_documents/
   chmod a+x ../import.sh
   ../import.sh
   cd ..
