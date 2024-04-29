@@ -80,6 +80,7 @@ As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_docum
   done < /mnt/c/users/public/allpdfs.txt
   EOF
   cd ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  chmod a+x ../import.sh
   ../import.sh
   cd ..
   ```
