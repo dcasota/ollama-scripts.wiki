@@ -80,7 +80,7 @@ As test, I've copied all 1300++ pdf documents from www.ensi.ch into source_docum
   cd $HOME
   while IFS= read -r line; do
       echo "$line"
-      cp "$line" ~/ollama/examples/langchain-python-rag-privategpt/source_documents/
+      cp "$line" ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
   EOF
   cd ollama/examples/langchain-python-rag-privategpt/source_documents/
