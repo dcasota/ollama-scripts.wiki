@@ -15,6 +15,7 @@ Configure langchain-python-rag-privategpt.
 ```
 # Install Ollama
 cd $HOME
+sudo rm -r -f .ollama
 curl https://ollama.ai/install.sh | sh
 ollama serve &
 
