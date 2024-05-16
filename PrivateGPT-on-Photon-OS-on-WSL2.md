@@ -104,7 +104,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 
   python3 -m venv .venv
   source .venv/bin/activate
-  python ingest.py
+  python ../ingest.py
   ```
   And start again `python privateGPT.py`.
 
