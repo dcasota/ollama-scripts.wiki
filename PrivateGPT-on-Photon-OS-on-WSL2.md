@@ -84,11 +84,11 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 
   sudo cat <<EOFInstall | sudo tee $HOME/ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
-  cd $HOME
+  cd /home/dcaso
   while IFS= read -r line; do
-      echo "\$line"
-      cp "\$line" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
-  done < \$HOME/allpdfs.txt
+      copyfile="'"\$line"'"
+      cp $copyfile $HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  done <$HOME/allpdfs.txt
   EOFInstall
 
   sudo chmod a+x ./import.sh
