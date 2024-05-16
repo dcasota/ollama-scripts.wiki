@@ -18,56 +18,54 @@ sudo tdnf install -y python3-pip python3-devel git
 cd $HOME
 sudo rm -r -f ollama
 sudo rm -r -f .ollama
-export RELEASE=0.1.31
+export RELEASE=0.1.38
 curl -fsSL https://ollama.com/install.sh | sed "s#https://ollama.com/download#https://github.com/ollama/ollama/releases/download/v\$RELEASE#" | sh
 # Get the Ollama source examples
 git clone -b v$RELEASE https://github.com/ollama/ollama.git
 cd ollama/examples/langchain-python-rag-privategpt
-pip3 install --upgrade pip
+
+sudo python3 -m venv .venv
+source .venv/bin/activate
+sudo pip3 install --upgrade pip
 export PATH=$PATH:/home/$ROOTLESS_USER/.local/bin
-pip3 install -r requirements.txt
+sudo pip3 install -r requirements.txt
 
 # In Ollama version 0.1.32, there is a limitation due to an older subcomponent version.
 # This has been reported back in https://github.com/ollama/ollama/issues/2572.
 # With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
-sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ./pyproject.toml
-pip3 install pyproject.toml
-pip3 install chroma-hnswlib
-pip3 install pybind
-pip3 uninstall langchain-community -y
-pip3 uninstall -r requirements.txt -y
-pip3 install tqdm
-pip3 install langsmith
-pip3 install huggingface-hub
-pip3 install langchain
-pip3 install gpt4all
-pip3 install chromadb
-pip3 install llama-cpp-python
-pip3 install urllib3
-pip3 install PyMuPDF
-pip3 install unstructured
-pip3 install extract-msg
-pip3 install tabulate
-pip3 install pandoc
-pip3 install pypandoc
-pip3 install sentence_transformers
+# sudo sed -i "s/chromadb = \"^0.3.26\"/chromadb = \"^0.4.7\"/" ./pyproject.toml
+# pip3 install pyproject.toml
+# pip3 install chroma-hnswlib
+# pip3 install pybind
+# pip3 uninstall langchain-community -y
+# pip3 uninstall -r requirements.txt -y
+# pip3 install tqdm
+# pip3 install langsmith
+# pip3 install huggingface-hub
+# pip3 install langchain
+# pip3 install gpt4all
+# pip3 install chromadb
+# pip3 install llama-cpp-python
+# pip3 install urllib3
+# pip3 install PyMuPDF
+# pip3 install unstructured
+# pip3 install extract-msg
+# pip3 install tabulate
+# pip3 install pandoc
+# pip3 install pypandoc
+# pip3 install sentence_transformers
 
 # Create the `source_documents` directory, store all your PDF documents in it 
-cd $HOME
-mkdir -p ollama/examples/langchain-python-rag-privategpt/source_documents
-cd ollama/examples/langchain-python-rag-privategpt/source_documents
+mkdir -p $HOME/ollama/examples/langchain-python-rag-privategpt/source_documents
 
 # download and store PDF documents. example
-curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2024/05/ENSI_Erfahrungs_und_Forschungsbericht_2023.pdf -o ENSI_Erfahrungs_und_Forschungsbericht_2023.pdf
-
+curl https://www.ensi.ch/de/wp-content/uploads/sites/2/2024/05/ENSI_Erfahrungs_und_Forschungsbericht_2023.pdf -o $HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/ENSI_Erfahrungs_und_Forschungsbericht_2023.pdf
 
 ollama serve &
 # Pull llama2-uncensored
 ollama pull llama2-uncensored
 # Run Ingest.py
-python3 -m venv .venv
-source .venv/bin/activate
-python ../ingest.py
+python ./ingest.py
 ```
 
 That's all. Now start `python privateGPT.py`.
