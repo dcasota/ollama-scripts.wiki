@@ -95,7 +95,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   cd $HOME
   while IFS= read -r line; do
       echo "\$line"
-      cp \"\$line\" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
+      cp "\$line" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
   EOFInstall
 
