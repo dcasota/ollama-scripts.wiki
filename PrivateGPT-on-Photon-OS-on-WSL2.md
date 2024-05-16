@@ -85,11 +85,14 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   ```
 - On WSL2:
   ```
+  cd $HOME
+  curl -J -L -O https://j3e.de/linux/convmv/convmv-2.05.tar.gz
+  sudo tar -xzvf convmv-2.05.tar.gz
+  sudo ./convmv-2.05/convmv -f iso-8859-15 -t utf-8 -r --notest "/mnt/c/My Web Sites/ENSI"
   cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
 
-  cd $HOME
   sudo cat <<EOFInstall | sudo tee ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
   cd $HOME
