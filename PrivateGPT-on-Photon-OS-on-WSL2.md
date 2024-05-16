@@ -80,7 +80,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 - On Windows: 
   Open cmd.exe.
   ```
-  cd "c:\My Web Sites\"
+  cd "c:\My Web Sites\ENSI"
   dir *.pdf /s /b >"%public%\allpdf.txt"
   ```
 - On WSL2:
