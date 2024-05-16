@@ -55,6 +55,10 @@ sudo pip3 install -r requirements.txt
 # pip3 install pypandoc
 # pip3 install sentence_transformers
 
+# In Ollama 0.1.38 , there is still an issue.
+# As workaround, updating components seems to work.
+# pip --disable-pip-version-check list --outdated --format=json | python -c "import json, sys; print('\n'.join([x['name'] for x in json.load(sys.stdin)]))" | sudo xargs -n1 pip install -U
+
 # Create the `source_documents` directory, store all your PDF documents in it 
 mkdir -p $HOME/ollama/examples/langchain-python-rag-privategpt/source_documents
 
