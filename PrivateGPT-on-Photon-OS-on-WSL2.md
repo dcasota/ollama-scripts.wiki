@@ -94,10 +94,9 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   sudo chmod a+x ./import.sh
   sudo ./import.sh
   
-  echo files in ./source_documents:
+  echo data integrity checks - files in ./source_documents:
   ls ./source_documents -1q | wc -l
-
-  echo files in ./allpdfs.txt
+  echo data integrity checks - lines with filenames in ./allpdfs.txt :
   wc -l ./allpdfs.txt
 
   # curl -J -L -O https://j3e.de/linux/convmv/convmv-2.05.tar.gz
