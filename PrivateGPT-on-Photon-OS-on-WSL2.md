@@ -79,16 +79,15 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
 - On WSL2:
   ```
-  cd $HOME
-  find /mnt/c/'My Web Sites/ENSI' -name *.pdf > $HOME/allpdfs.txt
+  find /mnt/c/'My Web Sites/ENSI' -name *.pdf >$HOME/ollama/examples/langchain-python-rag-privategpt/allpdfs.txt
 
   sudo cat <<EOFInstall | sudo tee $HOME/ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
-  cd /home/dcaso
+  cd 
   while IFS= read -r line; do
       copyfile="'"\$line"'"
       cp \$copyfile \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
-  done <\$HOME/allpdfs.txt
+  done <\$HOME/ollama/examples/langchain-python-rag-privategpt/allpdfs.txt
   EOFInstall
 
   sudo chmod a+x ./import.sh
