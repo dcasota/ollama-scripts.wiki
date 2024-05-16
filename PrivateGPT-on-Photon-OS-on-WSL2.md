@@ -87,8 +87,8 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   cd /home/dcaso
   while IFS= read -r line; do
       copyfile="'"\$line"'"
-      cp $copyfile $HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
-  done <$HOME/allpdfs.txt
+      cp \$copyfile \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
+  done <\$HOME/allpdfs.txt
   EOFInstall
 
   sudo chmod a+x ./import.sh
