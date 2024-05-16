@@ -86,7 +86,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   #!/bin/bash
   while IFS= read -r line; do
       copyfile=\$line
-      fname=`basename "\$copyfile"`
+      fname=\`basename "\$copyfile"\`
       cp "\$copyfile" "./source_documents/\$fname"
   done <./allpdfs.txt
   EOFInstall
