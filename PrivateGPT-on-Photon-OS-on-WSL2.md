@@ -84,7 +84,6 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 
   sudo cat <<EOFInstall | sudo tee ./import.sh
   #!/bin/bash
-  cd 
   while IFS= read -r line; do
       copyfile="'"\$line"'"
       cp \$copyfile ./source_documents/
