@@ -85,8 +85,9 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   sudo cat <<EOFInstall | sudo tee ./import.sh
   #!/bin/bash
   while IFS= read -r line; do
-      copyfile="'"\$line"'"
-      cp "\$copyfile" ./source_documents/
+      copyfile=\$line
+      fname=`basename "\$copyfile"`
+      cp "\$copyfile" "./source_documents/\$fname"
   done <./allpdfs.txt
   EOFInstall
 
