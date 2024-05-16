@@ -87,9 +87,9 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   increment_version() {
       local version=\$1
       local num_part=\${version##*[!0-9]}
-      local str_part=\${version%%$num_part}
+      local str_part=\${version%%\$num_part}
       local next_num=\$((num_part + 1))
-      echo "${str_part}\${next_num}"
+      echo "\${str_part}\${next_num}"
   }
   
   new_ending="1_"
