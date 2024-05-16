@@ -86,7 +86,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 - On WSL2:
   ```
   cd $HOME
-  cat /mnt/c/users/public/allpdf.txt > /mnt/c/users/public/allpdfs.txt
+  cat /mnt/c/users/public/allpdf.txt | dos2unix > /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
 
@@ -95,7 +95,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   cd $HOME
   while IFS= read -r line; do
       echo "\$line"
-      cp "\$line" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
+      cp \"\$line\" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
   EOFInstall
 
