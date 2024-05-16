@@ -77,18 +77,10 @@ That's all. Now start `python privateGPT.py`.
 
 As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
-- On Windows: 
-  Open cmd.exe.
-  ```
-  cd "c:\My Web Sites\ENSI"
-  dir *.pdf /s /b >"%public%\allpdf.txt"
-  ```
 - On WSL2:
   ```
   cd $HOME
-  cat /mnt/c/users/public/allpdf.txt | dos2unix > /mnt/c/users/public/allpdfs.txt
-  sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
-  sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
+  find /mnt/c/'My Web Sites/ENSI' -name *.pdf > $HOME/allpdfs.txt
 
   sudo cat <<EOFInstall | sudo tee $HOME/ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
@@ -96,7 +88,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   while IFS= read -r line; do
       echo "\$line"
       cp """\$line""" \$HOME/ollama/examples/langchain-python-rag-privategpt/source_documents/
-  done < /mnt/c/users/public/allpdfs.txt
+  done < \$HOME/allpdfs.txt
   EOFInstall
 
   sudo chmod a+x ./import.sh
