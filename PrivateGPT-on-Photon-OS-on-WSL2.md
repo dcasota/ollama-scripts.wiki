@@ -27,6 +27,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 
+pip3 install -r requirements
 # In Ollama version 0.1.32, there is a limitation due to an older subcomponent version.
 # This has been reported back in https://github.com/ollama/ollama/issues/2572.
 # With the workaround mentioned, the processing of hundreds of pdf documents works flawlessly.
