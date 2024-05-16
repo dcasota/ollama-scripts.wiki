@@ -76,7 +76,12 @@ That's all. Now start `python privateGPT.py`.
 
 As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into source_documents. In short:
 - On Windows: Download and configure [HTTrack Copier](https://www.httrack.com/) to download the website content.
-- On Windows: List all documents with `dir *.pdf /s /b >"%public%\allpdf.txt"`
+- On Windows: 
+  Open cmd.exe.
+  ```
+  cd "c:\My Web Sites\"
+  dir *.pdf /s /b >"%public%\allpdf.txt"
+  ```
 - On WSL2:
   ```
   cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt
@@ -84,20 +89,18 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
 
   cd $HOME
-  
-  cat <EOF > ollama/examples/langchain-python-rag-privategpt/import.sh
+  sudo cat <<EOFInstall | sudo tee ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
   cd $HOME
   while IFS= read -r line; do
-      echo "$line"
-      cp "$line" ollama/examples/langchain-python-rag-privategpt/source_documents/
+      echo "\$line"
+      cp "\$line" ollama/examples/langchain-python-rag-privategpt/source_documents/
   done < /mnt/c/users/public/allpdfs.txt
-  EOF
+  EOFInstall
 
   cd ollama/examples/langchain-python-rag-privategpt/source_documents/
-  chmod a+x ../import.sh
-  cd ..
-  ./import.sh
+  sudo chmod a+x ../import.sh
+  sudo ../import.sh
 
   python3 -m venv .venv
   source .venv/bin/activate
