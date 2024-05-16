@@ -106,7 +106,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   source .venv/bin/activate
   python ../ingest.py
   ```
-  And start again `python privateGPT.py`.
+  And start again `python ../privateGPT.py`.
 
 Here a few question prompt impressions.
 ![image](https://github.com/dcasota/ollama-scripts/assets/14890243/5f0c90cc-a999-4ada-844c-794eed77b38d)
@@ -146,7 +146,7 @@ And edit privateGPT.py.
 embeddings_model_name = os.environ.get("EMBEDDINGS_MODEL_NAME", "paraphrase-multilingual-MiniLM-L12-v2")
 ```
 
-Run `python ingest.py`. And then `python privateGPT.py`.
+Run `python ingest.py`. And then `python ../privateGPT.py`.
 
 
 Remark: To avoid a few deprecation messages, run `pip3 install langchain_community` and modify `privatGPT.py` with
