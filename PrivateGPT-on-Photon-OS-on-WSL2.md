@@ -98,7 +98,7 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
      fname=\`basename "\$copyfile"\`
      if [ -f "./source_documents/\$fname" ]; then
         cp "\$copyfile" "./source_documents/\$new_ending\$fname"
-        increment_version \$new_ending
+        new_ending=\`increment_version \$new_ending\`
      else
         cp "\$copyfile" "./source_documents/\$fname"
      fi
