@@ -84,10 +84,24 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 
   sudo cat <<EOFInstall | sudo tee ./import.sh
   #!/bin/bash
+  increment_version() {
+      local version=\$1
+      local num_part=\${version##*[!0-9]}
+      local str_part=\${version%%$num_part}
+      local next_num=\$((num_part + 1))
+      echo "${str_part}\${next_num}"
+  }
+  
+  new_ending="1_"
   while IFS= read -r line; do
-      copyfile=\$line
-      fname=\`basename "\$copyfile"\`
-      cp "\$copyfile" "./source_documents/\$fname"
+     copyfile=\$line
+     fname=\`basename "\$copyfile"\`
+     if [ -f "./source_documents/\$fname" ]; then
+        cp "\$copyfile" "./source_documents/\$new_ending\$fname"
+        increment_version \$new_ending
+     else
+        cp "\$copyfile" "./source_documents/\$fname"
+     fi
   done <./allpdfs.txt
   EOFInstall
 
