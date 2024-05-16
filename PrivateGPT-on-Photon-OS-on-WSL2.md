@@ -86,14 +86,11 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
 - On WSL2:
   ```
   cd $HOME
-  curl -J -L -O https://j3e.de/linux/convmv/convmv-2.05.tar.gz
-  sudo tar -xzvf convmv-2.05.tar.gz
-  sudo ./convmv-2.05/convmv -f iso-8859-15 -t utf-8 -r --notest "/mnt/c/My Web Sites/ENSI"
-  cat /mnt/c/users/public/allpdf.txt  | dos2unix > /mnt/c/users/public/allpdfs.txt
+  cat /mnt/c/users/public/allpdf.txt > /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/C:/\/mnt\/c/" /mnt/c/users/public/allpdfs.txt
   sudo sed -i "s/\\\/\//g" /mnt/c/users/public/allpdfs.txt
 
-  sudo cat <<EOFInstall | sudo tee ollama/examples/langchain-python-rag-privategpt/import.sh
+  sudo cat <<EOFInstall | sudo tee $HOME/ollama/examples/langchain-python-rag-privategpt/import.sh
   #!/bin/bash
   cd $HOME
   while IFS= read -r line; do
@@ -102,13 +99,14 @@ As a first mass test, I've copied all 1300++ pdf documents from www.ensi.ch into
   done < /mnt/c/users/public/allpdfs.txt
   EOFInstall
 
-  cd ollama/examples/langchain-python-rag-privategpt/source_documents/
-  sudo chmod a+x ../import.sh
-  sudo ../import.sh
+  sudo chmod a+x ./import.sh
+  sudo ./import.sh
 
-  python3 -m venv .venv
-  source .venv/bin/activate
-  python ../ingest.py
+  curl -J -L -O https://j3e.de/linux/convmv/convmv-2.05.tar.gz
+  sudo tar -xzvf convmv-2.05.tar.gz
+  sudo ./convmv-2.05/convmv -f iso-8859-15 -t utf-8 -r --notest "/mnt/c/My Web Sites/ENSI"
+
+  python ./ingest.py
   ```
   And start again `python ../privateGPT.py`.
 
