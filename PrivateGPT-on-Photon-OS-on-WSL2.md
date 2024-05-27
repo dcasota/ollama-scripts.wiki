@@ -140,10 +140,25 @@ The recipe from https://github.com/ollama/ollama/issues/2965 seems to work.
 
 In `langchain-python-rag-privategpt` directory, run the following commands.
 ```
-git clone https://github.com/ggerganov/llama.cpp.git
+sudo tdnf install -y git-lfs git
+git lfs install
+
+git clone -b b3012 https://github.com/ggerganov/llama.cpp.git
 cd llama.cpp
-git clone https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-python3.11 convert-hf-to-gguf.py --outtype f32 ./paraphrase-multilingual-MiniLM-L12-v2/ --outfile ./models/paraphrase-multilingual-MiniLM-L12-v2.gguf
+pip3 install -r requirements.txt
+
+# paraphrase-multilingual-MiniLM-L12-v2
+export Model=paraphrase-multilingual-MiniLM-L12-v2
+export HuggingFacePath=https://huggingface.co/sentence-transformers
+git clone $HuggingFacePath/$Model
+python3 convert-hf-to-gguf.py ./$Model --outfile ./models/$Model.gguf --outtype f32
+
+# Qwen1.5-7B-Chat
+# export Model=Qwen1.5-7B-Chat
+# export HuggingFacePath=https://huggingface.co/Qwen
+# git clone $HuggingFacePath/$Model
+# python3 convert-hf-to-gguf.py ./$Model --outfile ./models/$Model.gguf --outtype f16
+
 cd models
 sudo cat <<EOF | sudo tee ./Modelfile
 FROM ./paraphrase-multilingual-MiniLM-L12-v2.gguf
