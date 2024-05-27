@@ -143,7 +143,7 @@ In `langchain-python-rag-privategpt` directory, run the following commands.
 sudo tdnf install -y git-lfs git
 git lfs install
 
-git clone -b b3012 https://github.com/ggerganov/llama.cpp.git
+git clone -b b2536 https://github.com/ggerganov/llama.cpp.git
 cd llama.cpp
 pip3 install -r requirements.txt
 
