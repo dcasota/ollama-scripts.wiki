@@ -190,4 +190,9 @@ from langchain_community.vectorstores import Chroma
 from langchain_community.llms import Ollama
 ```
 
+# Troubleshooting
 
+## AttributeError: module 'torch.library' has no attribute 'register_fake'
+
+With Ollama 0.3.2 there is an issue with the compatibility of torch. A workaround is to upgrade torch to 2.4(latest).
+`pip3 install torch --upgrade`
